@@ -25,26 +25,3 @@ function render(){const v=get(),ok=valid(v),good=ready(v),{cost,qty,current,targ
 $('basis').textContent=ok?money(cost*qty):'—';$('market').textContent=ok?money(current*qty):'—';out('unrealized',ok?(current-cost)*qty:NaN);out('targetProfit',good?(target-cost)*qty:NaN);out('stopProfit',good?(stop-cost)*qty:NaN);$('targetReturn').textContent=good?((target-cost)/cost*100).toFixed(2)+'% total return':'—';$('stopReturn').textContent=good?((stop-cost)/cost*100).toFixed(2)+'% total return':'—';$('targetChange').textContent=good?sign((target-current)*qty)+' change from today’s value':'—';$('stopChange').textContent=good?sign((stop-current)*qty)+' change from today’s value':'—';$('aq').textContent=$('bq').textContent=good?qty.toLocaleString():'—';$('ap').textContent=good?money(target):'—';$('bp').textContent=good?money(stop):'—';
 let s={both:'If the price climbs to '+money(target)+', the limit order may fill. If it falls to '+money(stop)+', a market sell is triggered.',up:'The price reaches '+money(target)+'. A limit sell can execute at that price or better; the other order is then submitted for cancellation.',down:'The price touches '+money(stop)+'. A market sell is triggered, but its actual execution price may differ.',hold:'The price stays between your thresholds. Neither exit triggers in this example.'};$('scenarioText').textContent=good?s[scenario]:'Adjust the inputs to explore a valid OCO plan.';mainChart(v);strategy(v);}
 Object.keys(defaults).forEach(k=>$(k).addEventListener('input',render));$('reset').onclick=()=>{Object.entries(defaults).forEach(([k,val])=>$(k).value=val);scenario='both';document.querySelectorAll('[data-scenario]').forEach(b=>{let active=b.dataset.scenario==='both';b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});$('trailMode').value='pct';$('trailValue').value=5;$('tif').value='GTC';$('btif').textContent='GTC';render()};document.querySelectorAll('[data-scenario]').forEach(b=>b.onclick=()=>{scenario=b.dataset.scenario;document.querySelectorAll('[data-scenario]').forEach(c=>{c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',c===b)});render()});$('tif').onchange=()=>{$('btif').textContent=$('tif').value};$('trailValue').oninput=render;$('trailMode').onchange=render;window.addEventListener('resize',render);render();
-
-// Keep the section links in the normal tab order while the mobile menu is open.
-const menu = $('menu');
-const siteNav = menu.closest('.nav');
-function closeMenu() {
-  menu.setAttribute('aria-expanded', 'false');
-}
-menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
-});
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) closeMenu();
-});
-siteNav.addEventListener('focusout', event => {
-  if (event.relatedTarget && !siteNav.contains(event.relatedTarget)) closeMenu();
-});
-siteNav.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menu.focus();
-  }
-});
-window.matchMedia('(max-width:760px)').addEventListener('change', closeMenu);
