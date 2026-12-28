@@ -26,32 +26,21 @@ main{padding-top:24px}
 .candle{position:absolute;left:var(--x);top:var(--y);width:6%;height:var(--h);background:var(--c);border-radius:4px;box-shadow:0 3px 6px #294b3a0b}.candle:before{content:"";position:absolute;left:calc(50% - 1px);top:-25%;width:2px;height:150%;background:var(--c);z-index:-1;border-radius:2px}
 @media(max-width:900px){.hero{padding:30px 28px;min-height:275px}.hero-copy{width:61%}.hero-art{width:42%}.art-chart{right:7%;width:86%;height:59%;top:22%}.navlinks a{padding:8px 11px}}
 @media(max-width:650px){.nav{padding:12px 15px;min-height:auto;display:block}.brand{font-size:29px;display:inline-flex}.brandmark{width:37px;height:37px;padding:7px 6px;transform:scale(.94)}.navlinks a.nav-primary{color:white}.hero{padding:24px 19px 112px;border-radius:20px;min-height:0;margin-bottom:18px}.hero-copy{width:100%;max-width:none}.hero h1{font-size:36px;line-height:1.04}.hero-break{display:none}.hero .sub{font-size:15px;max-width:440px}.hero-note{margin-top:13px}.hero-art{top:auto;bottom:0;height:104px;width:100%;opacity:.92}.art-chart{top:12%;right:10%;height:77%;width:42%;border-radius:10px}.art-sun{width:75px;right:12%;top:0}.art-hill{bottom:-55%;right:-16%;width:75%;height:150%}.hill-two{bottom:-86%;right:-6%;width:67%}.hill-three{bottom:-112%;right:-18%;width:63%}.art-orbit{display:none}main{padding-top:16px}}
-#menu { display:none }
 .navlinks { flex-wrap:nowrap }
 .navlinks a { white-space:nowrap }
 .metric, .outcome, td { overflow-wrap:anywhere }
 @media (max-width:760px) {
   html { scroll-padding-top:80px; -webkit-text-size-adjust:100% }
-  .nav { display:flex; position:relative; padding:9px 15px; min-height:0 }
-  .brand { min-height:44px }
-  #menu {
-    display:flex; align-items:center; gap:12px; min-height:44px;
-    border:none; border-radius:24px; background:#254b40; color:white;
-    padding:0 18px; font-size:15px; font-weight:600;
+  .nav { display:flex; gap:6px; padding:9px clamp(8px, 3vw, 18px); min-height:0 }
+  .brand { min-height:44px; gap:6px; font-size:clamp(24px, 7vw, 30px) }
+  .brandmark { width:32px; height:32px; padding:5px; gap:2px; border-radius:10px }
+  .navlinks { margin:0; gap:2px }
+  .navlinks a {
+    display:flex; align-items:center; justify-content:center;
+    min-height:44px; min-width:44px; padding:0 clamp(6px, 2vw, 14px);
+    font-size:clamp(13px, 3.6vw, 15px);
   }
-  #menu::after {
-    content:""; width:7px; height:7px; border:solid currentColor;
-    border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg);
-  }
-  #menu[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg) }
-  .navlinks {
-    display:none; position:absolute; top:100%; right:15px; margin:0;
-    background:#fcfbf8; padding:8px; border:1px solid #e2e7e0;
-    border-radius:18px; box-shadow:0 8px 24px #18354622;
-    max-height:calc(100vh - 80px); overflow:auto;
-  }
-  #menu[aria-expanded="true"] + .navlinks { display:block }
-  .navlinks a { display:block; padding:11px 18px; min-height:44px; font-size:15px }
+  .wide-label { display:none }
   .results, .strategygrid { grid-template-columns:minmax(0,1fr) }
   input, select { font-size:16px; min-height:44px }
   .btn, .seg button { min-height:44px }
@@ -80,12 +69,13 @@ main{padding-top:24px}
   #orders td:nth-child(3)::before { content:"Trade-off" }
 }
 @media (max-width:359px) {
+  .nav { padding-inline:6px }
+  .navlinks a { padding-inline:4px }
   .fieldgrid { grid-template-columns:1fr }
   .hero h1 { font-size:31px }
 }
 </style></head><body>
-<header><div class="nav"><a class="brand" href="#top" aria-label="Vest home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>Vest</span></a><button id="menu" aria-expanded="false" aria-controls="sections">Menu</button>
-<nav id="sections" class="navlinks" aria-label="Sections"><a class="nav-primary" href="#calculator">OCO Exit Calculator</a><a href="#oco">OCO Explained</a><a href="#compare">Strategies</a></nav></div></header>
+<header><div class="nav"><a class="brand" href="#top" aria-label="Vest home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>Vest</span></a><nav id="sections" class="navlinks" aria-label="Sections"><a class="nav-primary" href="#calculator"><span class="wide-label">OCO Exit </span>Calculator</a><a href="#oco">OCO<span class="wide-label"> Explained</span></a><a href="#compare">Strategies</a></nav></div></header>
 <main id="top">
 <div class="hero">
   <div class="hero-copy"><p class="eyebrow">Investing fundamentals</p><h1>Plan your exit<br class="hero-break"> before you invest.</h1><p class="sub">Understand how to take profits, limit downside and use conditional orders — with a hands-on example.</p><span class="hero-note">Practice only · No live trading</span></div>
