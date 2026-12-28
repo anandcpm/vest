@@ -1,4 +1,6 @@
 # Count application logic in GitHub language statistics.
 *.js linguist-detectable=true
+# The compact original simulator is maintained source code.
+app.js linguist-language=JavaScript linguist-generated=false linguist-vendored=false
 *.html linguist-detectable=false
 *.css linguist-detectable=false
