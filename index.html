@@ -25,9 +25,67 @@ main{padding-top:24px}
 .art-chart{position:absolute;right:10%;top:17%;width:77%;height:67%;border:1px solid #f5fff0c4;border-radius:19px;background:repeating-linear-gradient(0deg,#eef9e822 0px,#eef9e822 1px,transparent 1px,transparent 25%),linear-gradient(135deg,#f8ffeb80,#effbf027);box-shadow:0 12px 30px #254b3818;backdrop-filter:blur(3px);transform:rotate(-4deg)}
 .candle{position:absolute;left:var(--x);top:var(--y);width:6%;height:var(--h);background:var(--c);border-radius:4px;box-shadow:0 3px 6px #294b3a0b}.candle:before{content:"";position:absolute;left:calc(50% - 1px);top:-25%;width:2px;height:150%;background:var(--c);z-index:-1;border-radius:2px}
 @media(max-width:900px){.hero{padding:30px 28px;min-height:275px}.hero-copy{width:61%}.hero-art{width:42%}.art-chart{right:7%;width:86%;height:59%;top:22%}.navlinks a{padding:8px 11px}}
-@media(max-width:650px){.nav{padding:12px 15px;min-height:auto;display:block}.brand{font-size:29px;display:inline-flex}.brandmark{width:37px;height:37px;padding:7px 6px;transform:scale(.94)}.navlinks{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}.navlinks a{padding:7px 10px;font-size:13px}.navlinks a.nav-primary{color:white}.hero{padding:24px 19px 112px;border-radius:20px;min-height:0;margin-bottom:18px}.hero-copy{width:100%;max-width:none}.hero h1{font-size:36px;line-height:1.04}.hero-break{display:none}.hero .sub{font-size:15px;max-width:440px}.hero-note{margin-top:13px}.hero-art{top:auto;bottom:0;height:104px;width:100%;opacity:.92}.art-chart{top:12%;right:10%;height:77%;width:42%;border-radius:10px}.art-sun{width:75px;right:12%;top:0}.art-hill{bottom:-55%;right:-16%;width:75%;height:150%}.hill-two{bottom:-86%;right:-6%;width:67%}.hill-three{bottom:-112%;right:-18%;width:63%}.art-orbit{display:none}main{padding-top:16px}html{scroll-padding-top:130px}}
+@media(max-width:650px){.nav{padding:12px 15px;min-height:auto;display:block}.brand{font-size:29px;display:inline-flex}.brandmark{width:37px;height:37px;padding:7px 6px;transform:scale(.94)}.navlinks a.nav-primary{color:white}.hero{padding:24px 19px 112px;border-radius:20px;min-height:0;margin-bottom:18px}.hero-copy{width:100%;max-width:none}.hero h1{font-size:36px;line-height:1.04}.hero-break{display:none}.hero .sub{font-size:15px;max-width:440px}.hero-note{margin-top:13px}.hero-art{top:auto;bottom:0;height:104px;width:100%;opacity:.92}.art-chart{top:12%;right:10%;height:77%;width:42%;border-radius:10px}.art-sun{width:75px;right:12%;top:0}.art-hill{bottom:-55%;right:-16%;width:75%;height:150%}.hill-two{bottom:-86%;right:-6%;width:67%}.hill-three{bottom:-112%;right:-18%;width:63%}.art-orbit{display:none}main{padding-top:16px}}
+#menu { display:none }
+.navlinks { flex-wrap:nowrap }
+.navlinks a { white-space:nowrap }
+.metric, .outcome, td { overflow-wrap:anywhere }
+@media (max-width:760px) {
+  html { scroll-padding-top:80px; -webkit-text-size-adjust:100% }
+  .nav { display:flex; position:relative; padding:9px 15px; min-height:0 }
+  .brand { min-height:44px }
+  #menu {
+    display:flex; align-items:center; gap:12px; min-height:44px;
+    border:none; border-radius:24px; background:#254b40; color:white;
+    padding:0 18px; font-size:15px; font-weight:600;
+  }
+  #menu::after {
+    content:""; width:7px; height:7px; border:solid currentColor;
+    border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg);
+  }
+  #menu[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg) }
+  .navlinks {
+    display:none; position:absolute; top:100%; right:15px; margin:0;
+    background:#fcfbf8; padding:8px; border:1px solid #e2e7e0;
+    border-radius:18px; box-shadow:0 8px 24px #18354622;
+    max-height:calc(100vh - 80px); overflow:auto;
+  }
+  #menu[aria-expanded="true"] + .navlinks { display:block }
+  .navlinks a { display:block; padding:11px 18px; min-height:44px; font-size:15px }
+  .results, .strategygrid { grid-template-columns:minmax(0,1fr) }
+  input, select { font-size:16px; min-height:44px }
+  .btn, .seg button { min-height:44px }
+  .fieldgrid { align-items:end }
+  .sources a { display:flex; align-items:center; min-height:44px }
+}
+@media (max-width:600px) {
+  .metricstrip, .outcome { grid-template-columns:minmax(0,1fr) }
+  .metric { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:8px 16px }
+  .metric span { font-size:14px }
+  .outcome .value { grid-row:auto }
+  .seg { display:grid; grid-template-columns:1fr 1fr; width:100% }
+  .seg button { font-size:14px }
+  .actions { flex-wrap:wrap }
+  .trail-controls { flex-direction:column; align-items:stretch }
+  .strategy, .orderlegend { padding:16px }
+  table, tbody { display:block; min-width:0 }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  tr { display:block }
+  td { display:flex; align-items:center; gap:12px; padding:10px 16px; border:0 }
+  td:first-child { background:#edf4f2; color:#254b40 }
+  td:not(:first-child)::before { flex:0 0 34%; font-size:13px; font-weight:600; color:var(--muted) }
+  #fidelity td:nth-child(2)::before { content:"A · Take profit"; color:var(--green) }
+  #fidelity td:nth-child(3)::before { content:"B · Stop loss"; color:var(--red) }
+  #orders td:nth-child(2)::before { content:"What it means" }
+  #orders td:nth-child(3)::before { content:"Trade-off" }
+}
+@media (max-width:359px) {
+  .fieldgrid { grid-template-columns:1fr }
+  .hero h1 { font-size:31px }
+}
 </style></head><body>
-<header><div class="nav"><a class="brand" href="#top" aria-label="Vest home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>Vest</span></a><nav class="navlinks" aria-label="Sections"><a class="nav-primary" href="#calculator">OCO Exit Calculator</a><a href="#oco">OCO Explained</a><a href="#compare">Strategies</a></nav></div></header>
+<header><div class="nav"><a class="brand" href="#top" aria-label="Vest home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>Vest</span></a><button id="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+<nav id="sections" class="navlinks" aria-label="Sections"><a class="nav-primary" href="#calculator">OCO Exit Calculator</a><a href="#oco">OCO Explained</a><a href="#compare">Strategies</a></nav></div></header>
 <main id="top">
 <div class="hero">
   <div class="hero-copy"><p class="eyebrow">Investing fundamentals</p><h1>Plan your exit<br class="hero-break"> before you invest.</h1><p class="sub">Understand how to take profits, limit downside and use conditional orders — with a hands-on example.</p><span class="hero-note">Practice only · No live trading</span></div>
@@ -37,11 +95,11 @@ main{padding-top:24px}
 <div class="workspace">
 <div class="panel"><div class="panel-head"><h3>Your position</h3><p>Change any value to explore your exit scenario.</p></div><div class="inputs">
 <div class="fieldgrid">
-<div class="field"><label for="cost">Purchase price</label><div class="inputwrap"><span>$</span><input id="cost" type="number" min=".01" step=".01" value="140"></div></div>
-<div class="field"><label for="qty">Shares to sell</label><div class="inputwrap"><input id="qty" type="number" min="1" step="1" value="100"></div></div>
-<div class="field full"><label for="current">Current stock price</label><div class="inputwrap"><span>$</span><input id="current" type="number" min=".01" step=".01" value="158.62"></div></div>
+<div class="field"><label for="cost">Purchase price</label><div class="inputwrap"><span>$</span><input id="cost" type="number" inputmode="decimal" min=".01" step=".01" value="140"></div></div>
+<div class="field"><label for="qty">Shares to sell</label><div class="inputwrap"><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="100"></div></div>
+<div class="field full"><label for="current">Current stock price</label><div class="inputwrap"><span>$</span><input id="current" type="number" inputmode="decimal" min=".01" step=".01" value="158.62"></div></div>
 </div><div class="formline"></div>
-<div class="fieldgrid"><div class="field"><label for="target" class="green-label">Take-profit price</label><div class="inputwrap"><span>$</span><input id="target" type="number" min=".01" step=".01" value="170"></div></div><div class="field"><label for="stop" class="red-label">Stop-loss price</label><div class="inputwrap"><span>$</span><input id="stop" type="number" min=".01" step=".01" value="150"></div></div></div>
+<div class="fieldgrid"><div class="field"><label for="target" class="green-label">Take-profit price</label><div class="inputwrap"><span>$</span><input id="target" type="number" inputmode="decimal" min=".01" step=".01" value="170"></div></div><div class="field"><label for="stop" class="red-label">Stop-loss price</label><div class="inputwrap"><span>$</span><input id="stop" type="number" inputmode="decimal" min=".01" step=".01" value="150"></div></div></div>
 <div class="notice" id="warning" role="status" hidden></div>
 <div class="actions"><p class="small">Illustrative starting values</p><button class="btn secondary" id="reset">Reset example</button></div></div></div>
 <div class="panel chartpanel"><div class="panel-head"><div><h3>One position, two possible exits</h3><p>OCO · One Cancels the Other</p></div><span class="tag" style="align-self:start">Simulated path</span></div>
@@ -56,10 +114,10 @@ main{padding-top:24px}
 <div class="panel scenario"><div class="symbol down">↓</div><h3>The stock falls</h3><p>At your stop threshold, a market sell is triggered. If it executes, the broker attempts to cancel the profit-taking order.</p></div>
 <div class="panel scenario"><div class="symbol">↔</div><h3>The stock stays between</h3><p>Neither exit is triggered in this simplified scenario. You still own your shares until a sale or until you change the plan.</p></div>
 </div></section>
-<section class="section" id="fidelity"><div class="section-head"><div><h2>Set up the example in Fidelity</h2><p class="sub">A field-by-field reference for a conditional OCO order. Values follow your calculator.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Field</th><th style="color:var(--green)">Order A — Take profit</th><th style="color:var(--red)">Order B — Stop loss</th></tr></thead><tbody><tr><td>Action</td><td>Sell</td><td>Sell</td></tr><tr><td>Quantity</td><td id="aq">100</td><td id="bq">100</td></tr><tr><td>Order type</td><td>Limit</td><td>Stop Loss</td></tr><tr><td>Price</td><td id="ap">$170.00</td><td id="bp">$150.00</td></tr><tr><td>Time in force</td><td><select id="tif" aria-label="Time in force" style="font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:white;color:var(--ink)"><option>GTC</option><option>Day</option></select></td><td id="btif">GTC</td></tr></tbody></table></div><div class="orderlegend"><strong>Before submitting:</strong> confirm the symbol, available shares, both sell prices, matching time-in-force and order preview. GTC means good till canceled, subject to the broker's expiration rules. This site does not submit orders. <a href="https://www.fidelity.com/trading/faqs-order-types" target="_blank" rel="noopener">Fidelity order FAQs</a></div></div></section>
+<section class="section" id="fidelity"><div class="section-head"><div><h2>Set up the example in Fidelity</h2><p class="sub">A field-by-field reference for a conditional OCO order. Values follow your calculator.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Field</th><th style="color:var(--green)">Order A — Take profit</th><th style="color:var(--red)">Order B — Stop loss</th></tr></thead><tbody><tr><td>Action</td><td>Sell</td><td>Sell</td></tr><tr><td>Quantity</td><td id="aq">100</td><td id="bq">100</td></tr><tr><td>Order type</td><td>Limit</td><td>Stop Loss</td></tr><tr><td>Price</td><td id="ap">$170.00</td><td id="bp">$150.00</td></tr><tr><td>Time in force</td><td><select id="tif" aria-label="Time in force" style="padding:6px;border-radius:6px;border:1px solid var(--line);background:white;color:var(--ink)"><option>GTC</option><option>Day</option></select></td><td id="btif">GTC</td></tr></tbody></table></div><div class="orderlegend"><strong>Before submitting:</strong> confirm the symbol, available shares, both sell prices, matching time-in-force and order preview. GTC means good till canceled, subject to the broker's expiration rules. This site does not submit orders. <a href="https://www.fidelity.com/trading/faqs-order-types" target="_blank" rel="noopener">Fidelity order FAQs</a></div></div></section>
 <section class="section" id="orders"><div class="section-head"><div><h2>Know your order types</h2><p class="sub">Different orders trade certainty of price for certainty of execution.</p></div></div><div class="panel tablewrap"><table><thead><tr><th>Order type</th><th>What it means</th><th>Trade-off</th></tr></thead><tbody>
 <tr><td>Market sell</td><td>Sell at the next available market price.</td><td>Price is not guaranteed.</td></tr><tr><td>Limit sell</td><td>Sell at your price or higher.</td><td>May not execute.</td></tr><tr><td>Stop loss</td><td>Triggers a market sell at the stop threshold.</td><td>Fill may be below the stop.</td></tr><tr><td>Stop limit</td><td>Triggers a limit sell at the stop threshold.</td><td>May remain unsold if price falls below the limit.</td></tr><tr><td>Trailing stop loss</td><td>Raises your stop as the stock moves upward.</td><td>Short-term volatility can trigger a sale.</td></tr><tr><td>OCO</td><td>Pairs two alternative orders.</td><td>Cancellation is attempted, not guaranteed.</td></tr></tbody></table></div></section>
-<section class="section" id="compare"><div class="section-head"><div><h2>Fixed exit or moving exit?</h2><p class="sub">Compare an OCO with a trailing stop loss.</p></div></div><div class="strategygrid"><div class="panel strategy"><h3>OCO · Fixed boundaries</h3><p>You set a specific upside target and downside stop in advance. Neither moves automatically.</p><canvas id="fixedChart" role="img" aria-label="Fixed profit and stop thresholds with rising illustrative price"></canvas><div class="trail-info" id="fixedInfo"></div></div><div class="panel strategy"><h3>Trailing stop · Moving boundary</h3><p>As the price climbs, the stop moves up. If the price falls, the stop does not move down.</p><div class="trail-controls"><div class="field"><label for="trailMode">Trail type</label><select id="trailMode"><option value="pct">Percentage (%)</option><option value="dollar">Dollar amount ($)</option></select></div><div class="field"><label for="trailValue">Trail distance</label><div class="inputwrap"><input id="trailValue" aria-label="Trail distance" type="number" min=".01" step=".1" value="5"></div></div></div><canvas id="trailChart" role="img" aria-label="Illustrative trailing stop following a rising then falling stock price"></canvas><div class="trail-info" id="trailInfo" aria-live="polite"></div></div></div></section>
+<section class="section" id="compare"><div class="section-head"><div><h2>Fixed exit or moving exit?</h2><p class="sub">Compare an OCO with a trailing stop loss.</p></div></div><div class="strategygrid"><div class="panel strategy"><h3>OCO · Fixed boundaries</h3><p>You set a specific upside target and downside stop in advance. Neither moves automatically.</p><canvas id="fixedChart" role="img" aria-label="Fixed profit and stop thresholds with rising illustrative price"></canvas><div class="trail-info" id="fixedInfo"></div></div><div class="panel strategy"><h3>Trailing stop · Moving boundary</h3><p>As the price climbs, the stop moves up. If the price falls, the stop does not move down.</p><div class="trail-controls"><div class="field"><label for="trailMode">Trail type</label><select id="trailMode"><option value="pct">Percentage (%)</option><option value="dollar">Dollar amount ($)</option></select></div><div class="field"><label for="trailValue">Trail distance</label><div class="inputwrap"><input id="trailValue" aria-label="Trail distance" type="number" inputmode="decimal" min=".01" step=".1" value="5"></div></div></div><canvas id="trailChart" role="img" aria-label="Illustrative trailing stop following a rising then falling stock price"></canvas><div class="trail-info" id="trailInfo" aria-live="polite"></div></div></div></section>
 <section class="section risk"><h3>What to remember before using real money</h3><ul><li>A stop loss is a trigger, not a guaranteed selling price. A gap from $155 to $140 can result in a fill near $140 despite a $150 stop.</li><li>Even partial execution of an OCO leg can initiate cancellation of the other. In fast markets both legs can receive fills; monitor orders and remaining shares.</li><li>Choose thresholds based on your own risk tolerance, time horizon and stock volatility, not the illustrative values here.</li><li>Realized gains may be taxable; the examples exclude taxes and fees. Reentering a stock creates a new position and risk.</li></ul></section>
 <div class="sources">Official reference: <a href="https://www.fidelity.com/trading/faqs-order-types" target="_blank" rel="noopener">Trading FAQs: Order Types</a><a href="https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/Conditional_Orders.pdf" target="_blank" rel="noopener">Fidelity conditional order risks</a></div>
 <footer>Vest · Educational simulator only. No investment recommendations, live quotes, brokerage connection or order execution. The $158.62 starting price comes from the earlier example, not a verified market quote.</footer></main>
